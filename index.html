@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lace · Team 5 · CSC 131</title>
+<meta name="description" content="A running coach that tells you what to run today. Slides, what to say, and the live demo steps.">
+<meta property="og:title" content="Lace · Team 5 · CSC 131">
+<meta property="og:description" content="A running coach that tells you what to run today. Slides, what to say, and the live demo steps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lace.bishesha.com">
+<meta property="og:image" content="https://lace.bishesha.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F2F4">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root { --bg: #F2F2F4; --card: #fff; --ink: #111113; --ink2: #3a3a40; --grey: #6e6e76; --line: #e2e2e6; --r: 18px; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  header.top { position: sticky; top: 0; z-index: 5; background: rgba(242,242,244,.86);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; padding-top: env(safe-area-inset-top); }
+  header.top img { width: 34px; height: 34px; border-radius: 9px; }
+  header.top .name { font-weight: 800; letter-spacing: -.02em; font-size: 18px; }
+  header.top nav { margin-left: auto; display: flex; gap: 6px; }
+  .btn { appearance: none; border: 0; border-radius: 999px; padding: 9px 16px; font: inherit; font-weight: 700; font-size: 15px;
+    background: var(--ink); color: #fff; cursor: pointer; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .btn.ghost { background: #e4e4e8; color: var(--ink); }
+  .hero { padding: 44px 0 18px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.02; letter-spacing: -.035em; margin: 0 0 10px; }
+  .hero p { color: var(--ink2); font-size: clamp(17px, 2.2vw, 20px); margin: 0 0 6px; max-width: 640px; }
+  .hero .meta { color: var(--grey); font-size: 15px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .toc { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 6px; scrollbar-width: none; }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc a { flex: none; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--ink2); background: #e7e7eb; padding: 6px 12px; border-radius: 999px; }
+  .slide { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: start;
+    background: var(--card); border-radius: var(--r); padding: 18px; margin: 16px 0; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 30px rgba(0,0,0,.05); scroll-margin-top: 76px; }
+  .slide figure { margin: 0; }
+  .slide img { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); cursor: zoom-in; }
+  .notes .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 2px 0 8px; }
+  .notes .num { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--grey); }
+  .notes .time { font-size: 13px; font-weight: 700; color: var(--ink2); background: var(--bg); padding: 3px 10px; border-radius: 999px; }
+  .notes p { margin: 0 0 9px; font-size: 16px; line-height: 1.55; }
+  .cue { color: var(--grey); font-size: 14.5px !important; font-style: italic; border-left: 3px solid var(--line); padding-left: 10px; }
+  .cue-inline { color: var(--grey); font-style: italic; font-size: .92em; }
+  .block { background: var(--card); border-radius: var(--r); padding: 22px 22px 10px; margin: 26px 0; scroll-margin-top: 76px; }
+  .block h2 { font-size: 28px; letter-spacing: -.02em; margin: 0 0 4px; }
+  .block h3 { font-size: 18px; margin: 22px 0 8px; }
+  .block .lead { color: var(--ink2); margin: 0 0 6px; }
+  .block ol, .block ul { padding-left: 22px; margin: 0 0 10px; }
+  .block li { margin: 0 0 8px; }
+  .small { color: var(--grey); font-size: 14.5px; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); padding: 1px 6px; border-radius: 6px; }
+  ol.steps { list-style: none; padding: 0; margin: 0 0 10px; }
+  .step { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); margin: 0; }
+  .step:first-child { border-top: 0; }
+  .step .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 13px;
+    display: grid; place-items: center; margin-top: 1px; }
+  .step .tap { font-weight: 500; }
+  .step .say { color: var(--grey); margin-top: 3px; }
+  footer { color: var(--grey); font-size: 14px; padding: 10px 0 calc(40px + env(safe-area-inset-bottom)); text-align: center; }
+  /* Present mode */
+  .present { position: fixed; inset: 0; z-index: 20; background: #0b0b0c; display: none; flex-direction: column; }
+  .present.on { display: flex; }
+  .present .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .present .stage img { max-width: 100%; max-height: 100%; aspect-ratio: 16 / 9; border-radius: 8px; user-select: none; -webkit-user-select: none; }
+  .present .pbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); color: #bbb; }
+  .present .pbar button { background: #222226; color: #eee; border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+  .present .count { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+  .present .grow { flex: 1; }
+  .present .hint { font-size: 13px; color: #777; }
+  .present .pnotes { display: none; max-height: 32vh; overflow: auto; background: #151517; color: #e6e6ea; padding: 14px 20px; border-top: 1px solid #232327; }
+  .present.shownotes .pnotes { display: block; }
+  .present .pnotes p { margin: 0 0 8px; font-size: 17px; line-height: 1.55; }
+  .present .pnotes .cue, .present .pnotes .cue-inline { color: #9a9aa2; border-color: #333; }
+  @media (max-width: 820px) {
+    .wrap { padding: 0 14px; }
+    header.top .wrap { height: 56px; }
+    header.top nav .hide-sm { display: none; }
+    .hero { padding: 26px 0 8px; }
+    .slide { grid-template-columns: 1fr; gap: 14px; padding: 12px; border-radius: 16px; }
+    .slide img { border-radius: 10px; }
+    .notes { padding: 0 4px 4px; }
+    .notes p { font-size: 16.5px; }
+    .block { padding: 18px 16px 8px; border-radius: 16px; }
+    .block h2 { font-size: 24px; }
+    .present .hint { display: none; }
+    .present .stage { padding: 0; }
+    .present .stage img { border-radius: 0; }
+  }
+  @media (max-width: 820px) and (orientation: portrait) {
+    .present .stage::after { content: "Turn your phone sideways for bigger slides"; position: absolute; bottom: 96px; left: 0; right: 0; text-align: center; color: #666; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="icon.png" alt="">
+  <span class="name">Lace</span>
+  <nav>
+    <a class="btn ghost hide-sm" href="#demo">Demo steps</a>
+    <button class="btn" id="presentBtn" type="button">&#9654; Present</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Lace</h1>
+    <p>A running coach that tells you what to run today.</p>
+    <div class="meta">Team 5 · CSC 131-05 · CSUS · Fall 2026</div>
+    <div class="actions">
+      <a class="btn ghost" href="#demo">Live demo steps</a>
+      <a class="btn ghost" href="Lace-v1.pdf" download>Download PDF</a>
+      <a class="btn ghost" href="Lace-v1.pptx" download>Download PowerPoint</a>
+    </div>
+    <nav class="toc" aria-label="Slides"><a href="#slide-1">1. Title</a><a href="#slide-2">2. Problem</a><a href="#slide-3">3. What Lace does</a><a href="#slide-4">4. Live demo</a><a href="#slide-5">5. How it decides</a><a href="#slide-6">6. How it&#x27;s built</a><a href="#slide-7">7. Testing</a><a href="#slide-8">8. What&#x27;s next</a><a href="#slide-9">9. Thanks</a><a href="#demo">Demo steps</a></nav>
+  </section>
+  
+  <article class="slide" id="slide-1">
+    <figure><img src="s1-960.webp" srcset="s1-960.webp 960w, s1-1920.webp 1920w" sizes="(max-width: 820px) 100vw, 680px" width="1920" height="1080" alt="Slide 1: Title" loading="eager"></figure>
+    <div class="notes"><div class="head"><span class="num">Slide 1 · What to say</span><span class="time">30 seconds</span></div><p class="cue">Say each teammate&#x27;s name here.</p><p>Hi, we&#x27;re Team 5, and this is Lace. In our spec it&#x27;s called HealthTrack.</p><p>Lace is a running coach on your phone. You open it, and it tells you what to run today.</p><p>I&#x27;ll show you the problem, then the real app, then how it works inside.</p></div>
+  </article>
+  <article class="slide" id="slide-2">
+    <figure><img src="s2-960.webp" srcset="s2-960.webp 960w, s2-1920.webp 1920w" sizes="(max-width: 820px) 100vw, 680px" width="1920" height="1080" alt="Slide 2: Problem" loading="eager"></figure>
+    <div class="notes"><div class="head"><span class="num">Slide 2 · What to say</span><span class="time">40 seconds</span></div><p>Here&#x27;s the problem.</p><p>Lots of people want to run more. The hard part isn&#x27;t the running. It&#x27;s deciding what to run.</p><p>So most people do the same loop at the same effort, every time.</p><p>They can&#x27;t tell if they&#x27;re getting better.</p><p>And after one bad week, the habit is gone.</p><p>Running apps are great at recording a run. But they leave the deciding to you.</p><p>We wanted an app that answers one question: what should I run today?</p></div>
+  </article>
+  <article class="slide" id="slide-3">
+    <figure><img src="s3-960.webp" srcset="s3-960.webp 960w, s3-1920.webp 1920w" sizes="(max-width: 820px) 100vw, 680px" width="1920" height="1080" alt="Slide 3: What Lace does" loading="lazy"></figure>
+    <div class="notes"><div class="head"><span class="num">Slide 3 · What to say</span><span class="time">45 seconds</span></div><p>That&#x27;s what Lace does.</p><p>You tell it your goals, the days you can run, and roughly where you&#x27;re at. It builds a 6-week plan around that.</p><p><span class="cue-inline">Point left</span> Home shows today&#x27;s run, the target pace, and one button to start.</p><p><span class="cue-inline">Point middle</span> Plans shows all 6 weeks. You can change your goals or days any time, and your runs stay.</p><p><span class="cue-inline">Point right</span> After a run, you tap how it felt, and the plan adjusts.</p><p>No account and no server. Everything stays on your phone.</p></div>
+  </article>
+  <article class="slide" id="slide-4">
+    <figure><img src="s4-960.webp" srcset="s4-960.webp 960w, s4-1920.webp 1920w" sizes="(max-width: 820px) 100vw, 680px" width="1920" height="1080" alt="Slide 4: Live demo" loading="lazy"></figure>
+    <div class="notes"><div class="head"><span class="num">Slide 4 · What to say</span><span class="time">2 to 3 minutes. Live demo</span></div><p>Ok, let&#x27;s see the real thing. I&#x27;ll set it up like a brand-new user, run for a few seconds, then walk through the tabs.</p><p class="cue">Switch to the phone and follow the demo steps. Keep it under 3 minutes.</p><p class="cue">If the phone or mirroring fails, say &quot;Let me show you the recording instead&quot; and play the video.</p><p class="cue">The small print on this slide is the source for the 3 years headline: Lee et al., 2017.</p></div>
+  </article>
+  <article class="slide" id="slide-5">
+    <figure><img src="s5-960.webp" srcset="s5-960.webp 960w, s5-1920.webp 1920w" sizes="(max-width: 820px) 100vw, 680px" width="1920" height="1080" alt="Slide 5: How it decides" loading="lazy"></figure>
+    <div class="notes"><div class="head"><span class="num">Slide 5 · What to say</span><span class="time">60 seconds</span></div><p>So how does it decide? Two parts.</p><p>First, the plan. Your goals and your days pick a weekly pattern. Get faster on three days gives you intervals, an easy run and a tempo run.</p><p>Hard days never land back to back if your days allow it. Week 4 is lighter so you recover. Week 6 ends with a benchmark, so you see a before and after.</p><p>Second, the paces. Your mile time sets every target pace. Not sure? Then your first run is a benchmark mile, and that sets them.</p><p>After each run you rate how it felt. Too much, and your next hard day turns easy. Two hard runs in a row that felt easy, and your paces get 2 percent faster.</p><p>It&#x27;s plain rules, not AI, on purpose. It works offline, we can test it, and we can explain every choice.</p></div>
+  </article>
+  <article class="slide" id="slide-6">
+    <figure><img src="s6-960.webp" srcset="s6-960.webp 960w, s6-1920.webp 1920w" sizes="(max-width: 820px) 100vw, 680px" width="1920" height="1080" alt="Slide 6: How it&#x27;s built" loading="lazy"></figure>
+    <div class="notes"><div class="head"><span class="num">Slide 6 · What to say</span><span class="time">50 seconds</span></div><p>Here&#x27;s how it&#x27;s built.</p><p>Expo and React Native, in TypeScript. One codebase for iPhone, Android and the web, so teammates without a Mac can still work on it.</p><p>Every change in the app is an event: a tap, a GPS point, a clock tick. One function, a reducer, takes the old state and the event and returns the new state. Then it&#x27;s saved on the phone.</p><p>GPS is noisy, so we filter it. We drop points that are off by more than 30 meters, jumps faster than 9 meters a second, and tiny moves under 3 meters while you stand still.</p><p>On iPhone you get a real Apple map. And Demo GPS replays a route. That&#x27;s how I just ran indoors.</p></div>
+  </article>
+  <article class="slide" id="slide-7">
+    <figure><img src="s7-960.webp" srcset="s7-960.webp 960w, s7-1920.webp 1920w" sizes="(max-width: 820px) 100vw, 680px" width="1920" height="1080" alt="Slide 7: Testing" loading="lazy"></figure>
+    <div class="notes"><div class="head"><span class="num">Slide 7 · What to say</span><span class="time">50 seconds</span></div><p>How do we know it works?</p><p>126 automated tests, all passing. They feed events into the core logic the same way the app does, and check what comes out. The typecheck passes too.</p><p>Some things you can&#x27;t test at a desk, so there&#x27;s a test lab inside the app. One test times new users setting up two versions of onboarding. The other is 4 laps of a track with the phone locked, to compare GPS filters.</p><p>Our code lives in one GitHub repo, and teammates send changes as pull requests.</p><p>And before writing any code, we wrote a spec with 86 user stories.</p></div>
+  </article>
+  <article class="slide" id="slide-8">
+    <figure><img src="s8-960.webp" srcset="s8-960.webp 960w, s8-1920.webp 1920w" sizes="(max-width: 820px) 100vw, 680px" width="1920" height="1080" alt="Slide 8: What&#x27;s next" loading="lazy"></figure>
+    <div class="notes"><div class="head"><span class="num">Slide 8 · What to say</span><span class="time">45 seconds</span></div><p>Here&#x27;s what&#x27;s not done yet.</p><p>Version 1.0 has four known issues. If the app gets closed mid-run, the closed time counts as moving time. Share sends text, not the picture card. Onboarding asks for a mile time in miles only. And we still need to test a full run with the phone locked, on a real track. That&#x27;s next.</p><p>After that: hide the demo tools for a real release, add VoiceOver labels, then bigger things like Apple Health, Apple Watch, race plans and a treadmill mode.</p></div>
+  </article>
+  <article class="slide" id="slide-9">
+    <figure><img src="s9-960.webp" srcset="s9-960.webp 960w, s9-1920.webp 1920w" sizes="(max-width: 820px) 100vw, 680px" width="1920" height="1080" alt="Slide 9: Thanks" loading="lazy"></figure>
+    <div class="notes"><div class="head"><span class="num">Slide 9 · What to say</span><span class="time">15 seconds, then questions</span></div><p>That&#x27;s Lace. Thanks for listening. Any questions?</p><p class="cue">Why not AI? Plain rules work offline, we can test them, and we can explain every choice.</p><p class="cue">Does Pro cost money? No. It&#x27;s a demo purchase. Nothing is charged.</p><p class="cue">Where&#x27;s the code? github.com/IsaaCastr0/csc131-team5</p><p class="cue">Is it on the App Store? Not yet. We install it from Xcode, and anyone can run it with Expo Go.</p></div>
+  </article>
+  
+<section class="block" id="demo">
+  <h2>Live demo steps</h2>
+  <p class="lead">About 2 to 3 minutes, on slide 4. <b>Bold</b> is what you tap. The grey line is what you say.</p>
+  <h3>Before class</h3>
+  <ol><li>Charge the phone. Turn on Do Not Disturb so no notification pops up on the projector.</li><li>Open Lace. Go to <b>You</b>, scroll to &quot;Demo and data&quot;, tap <b>Load sample runs</b>, then tap <b>Load sample runs</b> again to confirm.<br>This replaces the data on the phone with 8 weeks of runs and turns <b>Demo GPS</b> on, so a run moves while you stand still.</li><li>Still in <b>You</b>, check that the <b>Demo GPS</b> switch is on.</li><li>Decide on voice: <b>Voice coaching</b> speaks cues during the run. Leave it on if the room can hear the phone, turn it off if not.</li><li>Test screen mirroring to the class screen once. Leave the phone unlocked on the <b>You</b> tab.</li><li>Have the backup ready (see the end of this file).</li></ol><p class="small">To show onboarding fresh at any time: <b>You</b> &gt; <b>Replay onboarding</b> (&quot;Your runs stay&quot;). Demo GPS stays on.</p>
+  <h3>The demo</h3>
+  <p class="small">Today is Tuesday, so pick <b>T</b> (Tuesday) as a run day. Then today&#x27;s run opens right after setup.</p>
+  <ol class="steps"><li class="step"><span class="n">1</span><div><div class="tap"><b>You</b> &gt; <b>Replay onboarding</b></div><div class="say">&quot;This is what a new user sees the first time.&quot;</div></div></li><li class="step"><span class="n">2</span><div><div class="tap">Welcome screen (&quot;Runners live about 3 years longer.&quot;). Tap <b>Continue</b></div><div class="say">&quot;That&#x27;s Lacey, our mascot. She walks you through setup.&quot;</div></div></li><li class="step"><span class="n">3</span><div><div class="tap">Type a first name in &quot;Your first name&quot;</div><div class="say">&quot;Name is optional. Skip it and she calls you Runner.&quot;</div></div></li><li class="step"><span class="n">4</span><div><div class="tap">Tap <b>Get faster</b> and <b>Go longer</b>, then <b>Next</b></div><div class="say">&quot;You can pick more than one goal. The plan mixes them.&quot;</div></div></li><li class="step"><span class="n">5</span><div><div class="tap">Tap the first <b>T</b> (Tue), the second <b>T</b> (Thu) and the first <b>S</b> (Sat)</div><div class="say">&quot;Pick 2 to 5 days. The coach keeps hard days apart.&quot;</div></div></li><li class="step"><span class="n">6</span><div><div class="tap">Tap <b>I run 30+ minutes most weeks</b>, then mile time <b>8–10</b></div><div class="say">&quot;My level and my easy mile time. That sets every pace.&quot;</div></div></li><li class="step"><span class="n">7</span><div><div class="tap">Tap <b>Build my plan</b></div><div class="say">&quot;And that&#x27;s it. Three questions.&quot;</div></div></li><li class="step"><span class="n">8</span><div><div class="tap">&quot;You&#x27;re all set&quot; screen. Tap <b>Let&#x27;s go</b></div><div class="say">&quot;My 6-week plan is ready, and it opens today&#x27;s run.&quot;</div></div></li><li class="step"><span class="n">9</span><div><div class="tap">Ready screen. Tap <b>Start</b>. Wait for the countdown</div><div class="say">&quot;One tap to start. There&#x27;s a countdown so you can put the phone away.&quot;</div></div></li><li class="step"><span class="n">10</span><div><div class="tap">Tap the <b>Demo 5×</b> pill once so it says <b>Demo 20×</b></div><div class="say">&quot;This is Demo GPS. It replays a route so I can run indoors. I&#x27;m speeding it up.&quot;</div></div></li><li class="step"><span class="n">11</span><div><div class="tap">Let it run 20 to 30 seconds</div><div class="say">&quot;Big numbers you can read while running, and the current step of the workout.&quot;</div></div></li><li class="step"><span class="n">12</span><div><div class="tap">Tap the round <b>Pause</b> button, then press and hold <b>Hold to finish</b> (about 1 second)</div><div class="say">&quot;Finishing needs a hold, so you can&#x27;t end a run by accident.&quot;</div></div></li><li class="step"><span class="n">13</span><div><div class="tap">Summary: &quot;How did it feel?&quot; Tap <b>5</b> (Too much). Read the note out loud</div><div class="say">&quot;This is the coach adapting. It felt too much, so the next hard day becomes an easy run.&quot;</div></div></li><li class="step"><span class="n">14</span><div><div class="tap">Tap <b>Done</b>. You land on <b>Home</b></div><div class="say">&quot;Home always shows today&#x27;s run and this week.&quot;</div></div></li><li class="step"><span class="n">15</span><div><div class="tap">Tap <b>Plans</b></div><div class="say">&quot;The whole 6-week plan, week by week. Change goals or days any time with Change.&quot;</div></div></li><li class="step"><span class="n">16</span><div><div class="tap">Tap <b>Activity</b>, then <b>M</b> or <b>Y</b></div><div class="say">&quot;Miles, runs and pace by week, month, year or all time. These are the sample runs.&quot;</div></div></li><li class="step"><span class="n">17</span><div><div class="tap">Tap <b>You</b>, scroll slowly</div><div class="say">&quot;Estimated 5K, records, race predictions and settings. Everything stays on this phone.&quot;</div></div></li><li class="step"><span class="n">18</span><div><div class="tap">Go back to the laptop, next slide</div><div class="say">&quot;So how does the coach decide that? Let me show you.&quot;</div></div></li></ol>
+  <h3>If something goes wrong</h3>
+  <ul><li>With Tue, Thu, Sat and these two goals, the plan should be Intervals on Tuesday, an easy run Thursday and a long run Saturday.</li><li>A run under 100 m asks &quot;Too short to save?&quot;. If you see it, tap the resume button and let it run a few more seconds.</li><li>Tapping <b>Next</b> too early is fine: Lacey shakes what is missing and says why.</li><li>If iOS asks for location, tap <b>Allow While Using App</b>.</li><li>To do it again: <b>You</b> &gt; <b>Replay onboarding</b>. To wipe everything: <b>You</b> &gt; <b>Erase all my data</b> (then you need <b>Load sample runs</b> again).</li>
+  <li>If the phone or the mirroring fails, don't fix it live. Say "Let me show you the recording instead" and play the backup video. If that fails too, go back to slide 3 and talk through the three screens.</li></ul>
+</section>
+  <footer>Code: <a href="https://github.com/IsaaCastr0/csc131-team5">github.com/IsaaCastr0/csc131-team5</a></footer>
+</main>
+<div class="present" id="present" role="dialog" aria-label="Present slides">
+  <div class="stage"><img id="pimg" alt=""></div>
+  <div class="pnotes" id="pnotes"></div>
+  <div class="pbar">
+    <button id="pclose" type="button" aria-label="Close">&#10005;</button>
+    <button id="pprev" type="button" aria-label="Previous slide">&larr;</button>
+    <span class="count" id="pcount"></span>
+    <button id="pnext" type="button" aria-label="Next slide">&rarr;</button>
+    <span class="grow"></span>
+    <span class="hint">Arrows to move · N notes · Esc to close</span>
+    <button id="pnotesBtn" type="button">Notes</button>
+  </div>
+</div>
+<script>
+const N = 9;
+const NOTES = ["<p class=\"cue\">Say each teammate&#x27;s name here.</p><p>Hi, we&#x27;re Team 5, and this is Lace. In our spec it&#x27;s called HealthTrack.</p><p>Lace is a running coach on your phone. You open it, and it tells you what to run today.</p><p>I&#x27;ll show you the problem, then the real app, then how it works inside.</p>", "<p>Here&#x27;s the problem.</p><p>Lots of people want to run more. The hard part isn&#x27;t the running. It&#x27;s deciding what to run.</p><p>So most people do the same loop at the same effort, every time.</p><p>They can&#x27;t tell if they&#x27;re getting better.</p><p>And after one bad week, the habit is gone.</p><p>Running apps are great at recording a run. But they leave the deciding to you.</p><p>We wanted an app that answers one question: what should I run today?</p>", "<p>That&#x27;s what Lace does.</p><p>You tell it your goals, the days you can run, and roughly where you&#x27;re at. It builds a 6-week plan around that.</p><p><span class=\"cue-inline\">Point left</span> Home shows today&#x27;s run, the target pace, and one button to start.</p><p><span class=\"cue-inline\">Point middle</span> Plans shows all 6 weeks. You can change your goals or days any time, and your runs stay.</p><p><span class=\"cue-inline\">Point right</span> After a run, you tap how it felt, and the plan adjusts.</p><p>No account and no server. Everything stays on your phone.</p>", "<p>Ok, let&#x27;s see the real thing. I&#x27;ll set it up like a brand-new user, run for a few seconds, then walk through the tabs.</p><p class=\"cue\">Switch to the phone and follow the demo steps. Keep it under 3 minutes.</p><p class=\"cue\">If the phone or mirroring fails, say &quot;Let me show you the recording instead&quot; and play the video.</p><p class=\"cue\">The small print on this slide is the source for the 3 years headline: Lee et al., 2017.</p>", "<p>So how does it decide? Two parts.</p><p>First, the plan. Your goals and your days pick a weekly pattern. Get faster on three days gives you intervals, an easy run and a tempo run.</p><p>Hard days never land back to back if your days allow it. Week 4 is lighter so you recover. Week 6 ends with a benchmark, so you see a before and after.</p><p>Second, the paces. Your mile time sets every target pace. Not sure? Then your first run is a benchmark mile, and that sets them.</p><p>After each run you rate how it felt. Too much, and your next hard day turns easy. Two hard runs in a row that felt easy, and your paces get 2 percent faster.</p><p>It&#x27;s plain rules, not AI, on purpose. It works offline, we can test it, and we can explain every choice.</p>", "<p>Here&#x27;s how it&#x27;s built.</p><p>Expo and React Native, in TypeScript. One codebase for iPhone, Android and the web, so teammates without a Mac can still work on it.</p><p>Every change in the app is an event: a tap, a GPS point, a clock tick. One function, a reducer, takes the old state and the event and returns the new state. Then it&#x27;s saved on the phone.</p><p>GPS is noisy, so we filter it. We drop points that are off by more than 30 meters, jumps faster than 9 meters a second, and tiny moves under 3 meters while you stand still.</p><p>On iPhone you get a real Apple map. And Demo GPS replays a route. That&#x27;s how I just ran indoors.</p>", "<p>How do we know it works?</p><p>126 automated tests, all passing. They feed events into the core logic the same way the app does, and check what comes out. The typecheck passes too.</p><p>Some things you can&#x27;t test at a desk, so there&#x27;s a test lab inside the app. One test times new users setting up two versions of onboarding. The other is 4 laps of a track with the phone locked, to compare GPS filters.</p><p>Our code lives in one GitHub repo, and teammates send changes as pull requests.</p><p>And before writing any code, we wrote a spec with 86 user stories.</p>", "<p>Here&#x27;s what&#x27;s not done yet.</p><p>Version 1.0 has four known issues. If the app gets closed mid-run, the closed time counts as moving time. Share sends text, not the picture card. Onboarding asks for a mile time in miles only. And we still need to test a full run with the phone locked, on a real track. That&#x27;s next.</p><p>After that: hide the demo tools for a real release, add VoiceOver labels, then bigger things like Apple Health, Apple Watch, race plans and a treadmill mode.</p>", "<p>That&#x27;s Lace. Thanks for listening. Any questions?</p><p class=\"cue\">Why not AI? Plain rules work offline, we can test them, and we can explain every choice.</p><p class=\"cue\">Does Pro cost money? No. It&#x27;s a demo purchase. Nothing is charged.</p><p class=\"cue\">Where&#x27;s the code? github.com/IsaaCastr0/csc131-team5</p><p class=\"cue\">Is it on the App Store? Not yet. We install it from Xcode, and anyone can run it with Expo Go.</p>"];
+const present = document.getElementById('present'), pimg = document.getElementById('pimg'), pcount = document.getElementById('pcount'), pnotes = document.getElementById('pnotes');
+let i = 0;
+for (let k = 1; k <= N; k++) { const im = new Image(); im.src = 's' + k + '-1920.webp'; }
+function show(n) {
+  i = Math.min(Math.max(n, 0), N - 1);
+  pimg.src = 's' + (i + 1) + '-1920.webp';
+  pimg.alt = 'Slide ' + (i + 1);
+  pcount.textContent = (i + 1) + ' / ' + N;
+  pnotes.innerHTML = NOTES[i];
+}
+function open(n) {
+  present.classList.add('on'); document.body.style.overflow = 'hidden'; show(n);
+  if (window.matchMedia('(min-width: 821px)').matches) document.documentElement.requestFullscreen?.().catch(() => {});
+}
+function close() {
+  present.classList.remove('on'); document.body.style.overflow = '';
+  if (document.fullscreenElement) document.exitFullscreen?.();
+  document.getElementById('slide-' + (i + 1))?.scrollIntoView({ block: 'start' });
+}
+document.getElementById('presentBtn').onclick = () => open(0);
+document.querySelectorAll('.slide img').forEach((im, k) => im.addEventListener('click', () => open(k)));
+document.getElementById('pclose').onclick = close;
+document.getElementById('pprev').onclick = () => show(i - 1);
+document.getElementById('pnext').onclick = () => show(i + 1);
+document.getElementById('pnotesBtn').onclick = () => present.classList.toggle('shownotes');
+pimg.addEventListener('click', (e) => show(e.offsetX < pimg.clientWidth / 3 ? i - 1 : i + 1));
+document.addEventListener('keydown', (e) => {
+  if (!present.classList.contains('on')) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  else if (e.key === 'Escape') close();
+  else if (e.key === 'n' || e.key === 'N') present.classList.toggle('shownotes');
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(N - 1);
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && present.classList.contains('on') && window.matchMedia('(min-width: 821px)').matches) close(); });
+let x0 = null, y0 = null;
+pimg.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+pimg.addEventListener('touchend', (e) => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(dx < 0 ? i + 1 : i - 1);
+});
+</script>
+</body>
+</html>
